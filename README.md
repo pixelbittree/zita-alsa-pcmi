@@ -1,3 +1,3 @@
 # zita-alsa-pcmi
 
-Original from https://kokkinizita.linuxaudio.org/linuxaudio/downloads/zita-alsa-pcmi-0.6.1.tar.bz2
+zita-alsa-pcmi 0.6.1 Original from https://kokkinizita.linuxaudio.org/linuxaudio/downloads/zita-alsa-pcmi-0.6.1.tar.bz2
