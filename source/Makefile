@@ -20,10 +20,17 @@
 
 # Modify as required.
 #
-SUFFIX := $(shell uname -m | sed -e 's/^unknown/$//' -e 's/^i.86/$//' -e 's/^x86_64/$/64/')
 PREFIX ?= /usr/local
 INCDIR ?= $(PREFIX)/include
-LIBDIR ?= $(PREFIX)/lib$(SUFFIX)
+
+# Automatische Erkennung: Debian/Ubuntu nutzt 'lib', Fedora/RHEL/Arch auf 64-Bit 'lib64'
+IS_DEBIAN := $(shell test -f /etc/debian_version && echo 1 || echo 0)
+ifeq ($(IS_DEBIAN), 1)
+    LIBDIR ?= $(PREFIX)/lib
+else
+    SUFFIX := $(shell uname -m | sed -e 's/^unknown/$//' -e 's/^i.86/$//' -e 's/^x86_64/$/64/')
+    LIBDIR ?= $(PREFIX)/lib$(SUFFIX)
+endif
 
 MAJVERS = 0
 MINVERS = 6.1
@@ -32,7 +39,7 @@ VERSION = $(MAJVERS).$(MINVERS)
 CPPFLAGS += -DVERSION=\"$(VERSION)\" -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS
 CXXFLAGS += -O2 -Wall -fPIC
 CXXFLAGS += -march=native
-LDFLAGS +=
+LDLFAGS +=
 LDLIBS +=
 
 
