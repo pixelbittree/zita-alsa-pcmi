@@ -23,7 +23,7 @@
 PREFIX ?= /usr/local
 INCDIR ?= $(PREFIX)/include
 
-# Automatische Erkennung: Debian/Ubuntu nutzt 'lib', Fedora/RHEL/Arch auf 64-Bit 'lib64'
+# Auto-detection: Debian/Ubuntu uses 'lib', Fedora/RHEL/Arch on 64-bit uses 'lib64'
 IS_DEBIAN := $(shell test -f /etc/debian_version && echo 1 || echo 0)
 ifeq ($(IS_DEBIAN), 1)
     LIBDIR ?= $(PREFIX)/lib
